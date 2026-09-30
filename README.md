@@ -2,7 +2,7 @@
 
 Registers a real Windows **Preview Handler** for video, GIF, and image files. Explorer
 calls it directly whenever a matching file is selected (one click, or arrow-key
-navigation) while the **Preview Pane** (Alt+P) is open. It then:
+navigation) while the **Preview Pane** is open. It then:
 
 - **Plays video/GIF** muted and looping (or "skimmed" through segments for longer videos
   - see below), using LibVLC.
@@ -71,7 +71,7 @@ complains the DLL is in use, close any Explorer windows currently showing a prev
 
 ## Try it
 
-1. Open File Explorer, View tab → **Preview Pane** (Alt+P).
+1. Open File Explorer, View tab → **Preview Pane** ( ).
 2. Click any registered video/GIF/image file.
 
 ## Skimming behaviour (segments) - video only
