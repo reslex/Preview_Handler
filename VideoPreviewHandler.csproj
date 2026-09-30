@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Preview handlers must match Explorer's bitness. Modern Explorer is 64-bit. -->
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>VideoPreviewHandler</RootNamespace>
+    <AssemblyName>VideoPreviewHandler</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ComVisible>false</ComVisible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Required for the 'dynamic' keyword (used for late-bound Shell.Application COM
+         calls in ShellDetailsReader.cs) - not referenced automatically in SDK-style
+         .NET Framework projects. -->
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SharpShell" Version="2.7.2" />
+    <!-- LibVLC-based playback: pure NuGet, no COM/tlbimp step, so plain "dotnet build"
+         works with just the .NET SDK - no Visual Studio needed. Also plays far more
+         formats (mkv, webm, gif, etc.) than the old Windows Media Player control did. -->
+    <PackageReference Include="LibVLCSharp" Version="3.8.2" />
+    <PackageReference Include="LibVLCSharp.WinForms" Version="3.8.2" />
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.20" />
+  </ItemGroup>
+
+</Project>
