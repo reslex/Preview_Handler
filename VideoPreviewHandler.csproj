@@ -6,27 +6,44 @@
     <!-- Preview handlers must match Explorer's bitness. Modern Explorer is 64-bit. -->
     <Platforms>x64</Platforms>
     <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
     <RootNamespace>VideoPreviewHandler</RootNamespace>
     <AssemblyName>VideoPreviewHandler</AssemblyName>
     <Nullable>disable</Nullable>
     <ComVisible>false</ComVisible>
+    <!-- Release binaries must not carry the build machine's source paths (the PDB path
+         is embedded even when no symbols are shipped), so no debug directory at all. -->
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Required for the 'dynamic' keyword (used for late-bound Shell.Application COM
-         calls in ShellDetailsReader.cs) - not referenced automatically in SDK-style
-         .NET Framework projects. -->
+    <!-- The installer is a separate project; keep its sources out of the handler build. -->
+    <Compile Remove="Installer\**" />
+    <EmbeddedResource Remove="Installer\**" />
+    <None Remove="Installer\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Required for the 'dynamic' keyword if late-bound COM is ever used again; keeps
+         the old reference harmless. -->
     <Reference Include="Microsoft.CSharp" />
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Lets "dotnet build" target .NET Framework 4.8 without a Visual Studio
+         targeting pack installed. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <PackageReference Include="SharpShell" Version="2.7.2" />
     <!-- LibVLC-based playback: pure NuGet, no COM/tlbimp step, so plain "dotnet build"
-         works with just the .NET SDK - no Visual Studio needed. Also plays far more
-         formats (mkv, webm, gif, etc.) than the old Windows Media Player control did. -->
+         works with just the .NET SDK - no Visual Studio needed. Plays far more formats
+         than any Windows Media component, and handles audio/video/GIF alike. -->
     <PackageReference Include="LibVLCSharp" Version="3.8.2" />
     <PackageReference Include="LibVLCSharp.WinForms" Version="3.8.2" />
     <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.20" />
+    <!-- Reads zip/rar/7z/tar/gzip/... archives so the preview can list what is inside
+         and extract image entries for thumbnails. Managed only, no native dependency. -->
+    <PackageReference Include="SharpCompress" Version="0.50.8" />
   </ItemGroup>
 
 </Project>

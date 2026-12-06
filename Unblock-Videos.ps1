@@ -16,8 +16,8 @@
     Properties > Unblock, just in bulk.
 
     Usage:
-        .\Unblock-Videos.ps1 -Path "D:\Movies"
-        .\Unblock-Videos.ps1 -Path "D:\Movies" -Extensions ".mp4",".mkv"
+        .\Unblock-Videos.ps1 -Path "$env:USERPROFILE\Downloads"
+        .\Unblock-Videos.ps1 -Path "$env:USERPROFILE\Downloads" -Extensions ".mp4",".mkv"
 #>
 param(
     [Parameter(Mandatory = $true)]
